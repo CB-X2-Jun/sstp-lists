@@ -1,1 +1,84 @@
-[]
+[
+  {
+    "id": "x86net.opengw.net_992",
+    "success": 0,
+    "total": 1,
+    "host": "x86net.opengw.net",
+    "port": 992,
+    "user": "vpn",
+    "pass": "vpn",
+    "type": "d",
+    "country": "JP",
+    "country_cn": "日本",
+    "host_ip": "182.21.103.60"
+  },
+  {
+    "id": "vpn612066856.opengw.net_992",
+    "success": 1,
+    "total": 1,
+    "host": "vpn612066856.opengw.net",
+    "port": 992,
+    "user": "vpn",
+    "pass": "vpn",
+    "type": "d",
+    "country": "SG",
+    "country_cn": "新加坡",
+    "host_ip": "51.79.161.25",
+    "exit_ip": "51.79.161.25",
+    "latency": 5744,
+    "last_check": 1795868420,
+    "country_source": "fallback"
+  },
+  {
+    "id": "vpn971893538.opengw.net_1542",
+    "success": 0,
+    "total": 1,
+    "host": "vpn971893538.opengw.net",
+    "port": 1542,
+    "user": "vpn",
+    "pass": "vpn",
+    "type": "r",
+    "country": "KR",
+    "country_cn": "韩国",
+    "host_ip": "59.20.128.226"
+  },
+  {
+    "id": "vpn878992695.opengw.net_1591",
+    "success": 0,
+    "total": 1,
+    "host": "vpn878992695.opengw.net",
+    "port": 1591,
+    "user": "vpn",
+    "pass": "vpn",
+    "type": "r",
+    "country": "ID",
+    "country_cn": "印度尼西亚",
+    "host_ip": "111.94.36.70"
+  },
+  {
+    "id": "public-vpn-164.opengw.net_443",
+    "success": 0,
+    "total": 1,
+    "host": "public-vpn-164.opengw.net",
+    "port": 443,
+    "user": "vpn",
+    "pass": "vpn",
+    "type": "d",
+    "country": "JP",
+    "country_cn": "日本",
+    "host_ip": "219.100.37.128"
+  },
+  {
+    "id": "vpn388072280.opengw.net_1336",
+    "success": 0,
+    "total": 1,
+    "host": "vpn388072280.opengw.net",
+    "port": 1336,
+    "user": "vpn",
+    "pass": "vpn",
+    "type": "r",
+    "country": "JP",
+    "country_cn": "日本",
+    "host_ip": "111.96.156.52"
+  }
+]

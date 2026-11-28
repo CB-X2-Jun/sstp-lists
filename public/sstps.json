@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": "vpn612066856.opengw.net_992",
+    "success": 1,
+    "total": 1,
+    "host": "vpn612066856.opengw.net",
+    "port": 992,
+    "user": "vpn",
+    "pass": "vpn",
+    "type": "d",
+    "country": "SG",
+    "country_cn": "新加坡",
+    "host_ip": "51.79.161.25",
+    "exit_ip": "51.79.161.25",
+    "latency": 5744,
+    "last_check": 1795868420,
+    "country_source": "fallback"
+  }
+]
