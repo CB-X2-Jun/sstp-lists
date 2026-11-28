@@ -27,11 +27,12 @@ jobs:
       - name: Install deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y sstp-client ppp curl
+          sudo NEEDRESTART_MODE=a DEBIAN_FRONTEND=noninteractive \
+            apt-get install -y sstp-client ppp curl
           sudo modprobe ppp_generic || true
           sudo modprobe ppp_async || true
-          which sstp-client
-          sstp-client --version || true
+          which sstpc
+          sstpc --help | head -5 || true
 
       - name: Run checker
         env:
