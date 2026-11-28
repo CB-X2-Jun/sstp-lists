@@ -125,7 +125,9 @@ def check_one(rec):
         "--cert-warn",
         "--user", rec["user"],
         "--password", rec["pass"],
+        "--log-level", "1",
         f"{rec['host']}:{rec['port']}",
+        "--", "noauth", "nodefaultroute", "nodetach",
     ]
     try:
         proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
