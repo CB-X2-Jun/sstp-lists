@@ -83,7 +83,7 @@ def resolve(host):
 
 
 def cleanup():
-    run(["pkill", "-9", "-f", "sstp-client"])
+    run(["pkill", "-9", "-f", "sstpc"])
     run(["pkill", "-9", "-f", "pppd"])
     time.sleep(1)
     run(["ip", "link", "delete", PPP_IFACE])
@@ -121,7 +121,7 @@ def check_one(rec):
     start = time.time()
 
     cmd = [
-        "sstp-client",
+        "sstpc",
         "--cert-warn",
         "--user", rec["user"],
         "--password", rec["pass"],
