@@ -1,0 +1,10 @@
+# 格式：[user:password@]host:port:CC:type
+#   type: d=机房 r=住宅 m=移动
+#   user/pass 缺省时默认 vpn:vpn
+
+x86net.opengw.net:992:JP:d
+vpn612066856.opengw.net:992:SG:d
+vpn:vpn@vpn971893538.opengw.net:1542:KR:r
+vpn878992695.opengw.net:1591:ID:r
+vpn:vpn@public-vpn-164.opengw.net:443:JP:d
+vpn388072280.opengw.net:1336:JP:r
