@@ -80,9 +80,12 @@ button {
 }
 .export-btn:hover { background: var(--blue-light); }
 .bar-wrap {
-  margin-top: 4px; width: 100px; height: 6px;
-  background: var(--border); border-radius: 999px; overflow: hidden;
-  display: inline-block;
+  margin-top: 4px;
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
 }
 .bar { height: 100%; width: 0; }
 .bar.green { background: var(--green); }
@@ -209,8 +212,10 @@ function rateBar(s, t) {
   return `<div class="bar-wrap"><div class="bar ${p <= 40 ? 'red' : p <= 70 ? 'yellow' : 'green'}" style="width:${p}%"></div></div>`;
 }
 function latencyBar(ms) {
-  const p = Math.min(100, ms / 5000 * 100);
-  return `<div class="bar-wrap"><div class="bar ${ms <= 500 ? 'green' : ms <= 1500 ? 'yellow' : 'red'}" style="width:${p}%"></div></div>`;
+  // 0~5000 绿，5001~7000 黄，>7000 红；8500ms 满格
+  const p = Math.min(100, ms / 8500 * 100);
+  const cls = ms <= 5000 ? 'green' : ms <= 7000 ? 'yellow' : 'red';
+  return `<div class="bar-wrap"><div class="bar ${cls}" style="width:${p}%"></div></div>`;
 }
 
 function updateStats(list) {
