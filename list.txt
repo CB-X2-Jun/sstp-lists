@@ -8,3 +8,9 @@ vpn:vpn@vpn971893538.opengw.net:1542:KR:r
 vpn878992695.opengw.net:1591:ID:r
 vpn:vpn@public-vpn-164.opengw.net:443:JP:d
 vpn388072280.opengw.net:1336:JP:r
+vpn:vpn@vpn339013576.opengw.net:1397:JP:r
+vpn:vpn@vpn664384203.opengw.net:1831:TH:r
+vpn:vpn@vpn270623250.opengw.net:1400:KR:r
+vpn:vpn@vpn638506000.opengw.net:1640:RU:r
+vpn:vpn@vpn461782020.opengw.net:995:KR:r
+vpn121128130.opengw.net:1292:JP:r
