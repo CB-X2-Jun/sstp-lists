@@ -1,0 +1,47 @@
+name: SSTP Check
+
+concurrency:
+  group: sstp-update
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+on:
+  workflow_dispatch:   # 只手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sstp-client ppp curl
+          sudo modprobe ppp_generic || true
+          sudo modprobe ppp_async || true
+          which sstp-client
+          sstp-client --version || true
+
+      - name: Run checker
+        env:
+          IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
+        run: sudo -E python -u scripts/check_sstp.py
+
+      - name: Commit & push
+        run: |
+          git config user.name  "github-actions"
+          git config user.email "actions@github.com"
+          git add public/sstps.json data/history.json
+          git commit -m "Update sstp list" || exit 0
+          git push
