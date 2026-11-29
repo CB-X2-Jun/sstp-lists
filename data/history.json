@@ -2,7 +2,7 @@
   {
     "id": "x86net.opengw.net_992",
     "success": 0,
-    "total": 3,
+    "total": 4,
     "host": "x86net.opengw.net",
     "port": 992,
     "user": "vpn",
@@ -15,7 +15,7 @@
   {
     "id": "vpn612066856.opengw.net_992",
     "success": 1,
-    "total": 3,
+    "total": 4,
     "host": "vpn612066856.opengw.net",
     "port": 992,
     "user": "vpn",
@@ -32,7 +32,7 @@
   {
     "id": "vpn971893538.opengw.net_1542",
     "success": 0,
-    "total": 3,
+    "total": 4,
     "host": "vpn971893538.opengw.net",
     "port": 1542,
     "user": "vpn",
@@ -45,7 +45,7 @@
   {
     "id": "vpn878992695.opengw.net_1591",
     "success": 0,
-    "total": 3,
+    "total": 4,
     "host": "vpn878992695.opengw.net",
     "port": 1591,
     "user": "vpn",
@@ -58,7 +58,7 @@
   {
     "id": "public-vpn-164.opengw.net_443",
     "success": 0,
-    "total": 3,
+    "total": 4,
     "host": "public-vpn-164.opengw.net",
     "port": 443,
     "user": "vpn",
@@ -70,8 +70,8 @@
   },
   {
     "id": "vpn388072280.opengw.net_1336",
-    "success": 1,
-    "total": 3,
+    "success": 2,
+    "total": 4,
     "host": "vpn388072280.opengw.net",
     "port": 1336,
     "user": "vpn",
@@ -81,14 +81,16 @@
     "country_cn": "日本",
     "host_ip": "111.96.156.52",
     "exit_ip": "111.96.156.52",
-    "latency": 5352,
-    "last_check": 1795872698,
-    "country_source": "fallback"
+    "latency": 4033,
+    "last_check": 1795918754,
+    "country_source": "ipinfo",
+    "asn": "AS2516",
+    "as_name": "KDDI CORPORATION"
   },
   {
     "id": "vpn339013576.opengw.net_1397",
     "success": 0,
-    "total": 2,
+    "total": 3,
     "host": "vpn339013576.opengw.net",
     "port": 1397,
     "user": "vpn",
@@ -101,7 +103,7 @@
   {
     "id": "vpn664384203.opengw.net_1831",
     "success": 1,
-    "total": 2,
+    "total": 3,
     "host": "vpn664384203.opengw.net",
     "port": 1831,
     "user": "vpn",
@@ -117,8 +119,8 @@
   },
   {
     "id": "vpn270623250.opengw.net_1400",
-    "success": 2,
-    "total": 2,
+    "success": 3,
+    "total": 3,
     "host": "vpn270623250.opengw.net",
     "port": 1400,
     "user": "vpn",
@@ -128,14 +130,16 @@
     "country_cn": "韩国",
     "host_ip": "14.53.94.32",
     "exit_ip": "14.53.94.32",
-    "latency": 5470,
-    "last_check": 1795875758,
-    "country_source": "fallback"
+    "latency": 5168,
+    "last_check": 1795918754,
+    "country_source": "ipinfo",
+    "asn": "AS4766",
+    "as_name": "Korea Telecom"
   },
   {
     "id": "vpn638506000.opengw.net_1640",
     "success": 0,
-    "total": 2,
+    "total": 3,
     "host": "vpn638506000.opengw.net",
     "port": 1640,
     "user": "vpn",
@@ -147,8 +151,8 @@
   },
   {
     "id": "vpn461782020.opengw.net_995",
-    "success": 1,
-    "total": 2,
+    "success": 2,
+    "total": 3,
     "host": "vpn461782020.opengw.net",
     "port": 995,
     "user": "vpn",
@@ -158,14 +162,16 @@
     "country_cn": "韩国",
     "host_ip": "180.65.115.39",
     "exit_ip": "180.65.115.60",
-    "latency": 6296,
-    "last_check": 1795875758,
-    "country_source": "fallback"
+    "latency": 5793,
+    "last_check": 1795918754,
+    "country_source": "ipinfo",
+    "asn": "AS9318",
+    "as_name": "SK Broadband Co Ltd"
   },
   {
     "id": "vpn121128130.opengw.net_1292",
     "success": 0,
-    "total": 2,
+    "total": 3,
     "host": "vpn121128130.opengw.net",
     "port": 1292,
     "user": "vpn",
@@ -178,7 +184,7 @@
   {
     "id": "public-vpn-102.opengw.net_443",
     "success": 0,
-    "total": 1,
+    "total": 2,
     "host": "public-vpn-102.opengw.net",
     "port": 443,
     "user": "vpn",
@@ -191,7 +197,7 @@
   {
     "id": "vpn647204175.opengw.net_1667",
     "success": 0,
-    "total": 1,
+    "total": 2,
     "host": "vpn647204175.opengw.net",
     "port": 1667,
     "user": "vpn",
@@ -204,7 +210,7 @@
   {
     "id": "vpn726544838.opengw.net_995",
     "success": 0,
-    "total": 1,
+    "total": 2,
     "host": "vpn726544838.opengw.net",
     "port": 995,
     "user": "vpn",
@@ -217,7 +223,7 @@
   {
     "id": "vpn255126195.opengw.net_1989",
     "success": 0,
-    "total": 1,
+    "total": 2,
     "host": "vpn255126195.opengw.net",
     "port": 1989,
     "user": "vpn",
@@ -230,7 +236,7 @@
   {
     "id": "vpn610865508.opengw.net_1281",
     "success": 0,
-    "total": 1,
+    "total": 2,
     "host": "vpn610865508.opengw.net",
     "port": 1281,
     "user": "vpn",
@@ -243,7 +249,7 @@
   {
     "id": "vpn512361514.opengw.net_1803",
     "success": 0,
-    "total": 1,
+    "total": 2,
     "host": "vpn512361514.opengw.net",
     "port": 1803,
     "user": "vpn",
@@ -255,8 +261,8 @@
   },
   {
     "id": "vpn429908594.opengw.net_995",
-    "success": 0,
-    "total": 1,
+    "success": 1,
+    "total": 2,
     "host": "vpn429908594.opengw.net",
     "port": 995,
     "user": "vpn",
@@ -264,12 +270,18 @@
     "type": "r",
     "country": "KR",
     "country_cn": "韩国",
-    "host_ip": "119.205.164.154"
+    "host_ip": "119.205.164.154",
+    "exit_ip": "211.185.87.165",
+    "latency": 6372,
+    "last_check": 1795918754,
+    "asn": "AS4766",
+    "as_name": "Korea Telecom",
+    "country_source": "ipinfo"
   },
   {
     "id": "snmarron.opengw.net_992",
     "success": 0,
-    "total": 1,
+    "total": 2,
     "host": "snmarron.opengw.net",
     "port": 992,
     "user": "vpn",
@@ -281,8 +293,8 @@
   },
   {
     "id": "vpn711677985.opengw.net_1730",
-    "success": 0,
-    "total": 1,
+    "success": 1,
+    "total": 2,
     "host": "vpn711677985.opengw.net",
     "port": 1730,
     "user": "vpn",
@@ -290,12 +302,18 @@
     "type": "r",
     "country": "JP",
     "country_cn": "日本",
-    "host_ip": "60.126.0.2"
+    "host_ip": "60.126.0.2",
+    "exit_ip": "60.126.0.2",
+    "latency": 4593,
+    "last_check": 1795918754,
+    "asn": "AS17676",
+    "as_name": "SoftBank Corp.",
+    "country_source": "ipinfo"
   },
   {
     "id": "vpn453085161.opengw.net_443",
-    "success": 0,
-    "total": 1,
+    "success": 1,
+    "total": 2,
     "host": "vpn453085161.opengw.net",
     "port": 443,
     "user": "vpn",
@@ -303,12 +321,18 @@
     "type": "r",
     "country": "JP",
     "country_cn": "日本",
-    "host_ip": "206.83.109.177"
+    "host_ip": "124.35.90.69",
+    "exit_ip": "124.35.90.69",
+    "latency": 5524,
+    "last_check": 1795918754,
+    "asn": "AS17506",
+    "as_name": "ARTERIA Networks Corporation",
+    "country_source": "ipinfo"
   },
   {
     "id": "vpn135305760.opengw.net_443",
-    "success": 0,
-    "total": 1,
+    "success": 1,
+    "total": 2,
     "host": "vpn135305760.opengw.net",
     "port": 443,
     "user": "vpn",
@@ -316,12 +340,18 @@
     "type": "m",
     "country": "AT",
     "country_cn": "奥地利",
-    "host_ip": "77.117.60.233"
+    "host_ip": "77.117.60.233",
+    "exit_ip": "77.117.60.233",
+    "latency": 6641,
+    "last_check": 1795918754,
+    "asn": "AS25255",
+    "as_name": "==> TELE2 AUSTRIA <==",
+    "country_source": "ipinfo"
   },
   {
     "id": "vpn353555430.opengw.net_1431",
     "success": 0,
-    "total": 1,
+    "total": 2,
     "host": "vpn353555430.opengw.net",
     "port": 1431,
     "user": "vpn",
@@ -334,7 +364,7 @@
   {
     "id": "vpn642240685.opengw.net_1689",
     "success": 0,
-    "total": 1,
+    "total": 2,
     "host": "vpn642240685.opengw.net",
     "port": 1689,
     "user": "vpn",
@@ -342,12 +372,12 @@
     "type": "r",
     "country": "TH",
     "country_cn": "泰国",
-    "host_ip": "101.109.151.184"
+    "host_ip": "101.109.148.221"
   },
   {
     "id": "vpn571069303.opengw.net_995",
-    "success": 0,
-    "total": 1,
+    "success": 1,
+    "total": 2,
     "host": "vpn571069303.opengw.net",
     "port": 995,
     "user": "vpn",
@@ -355,12 +385,18 @@
     "type": "r",
     "country": "KR",
     "country_cn": "韩国",
-    "host_ip": "221.151.168.43"
+    "host_ip": "221.151.168.43",
+    "exit_ip": "121.141.194.87",
+    "latency": 6237,
+    "last_check": 1795918754,
+    "asn": "AS4766",
+    "as_name": "Korea Telecom",
+    "country_source": "ipinfo"
   },
   {
     "id": "vpn786058985.opengw.net_1308",
     "success": 0,
-    "total": 1,
+    "total": 2,
     "host": "vpn786058985.opengw.net",
     "port": 1308,
     "user": "vpn",
