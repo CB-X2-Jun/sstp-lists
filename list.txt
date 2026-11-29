@@ -2,14 +2,10 @@
 #   type: d=机房 r=住宅 m=移动
 #   user/pass 缺省时默认 vpn:vpn
 
-x86net.opengw.net:992:JP:d
-vpn612066856.opengw.net:992:SG:d
 vpn:vpn@vpn971893538.opengw.net:1542:KR:r
-vpn878992695.opengw.net:1591:ID:r
 vpn:vpn@public-vpn-164.opengw.net:443:JP:d
 vpn388072280.opengw.net:1336:JP:r
 vpn:vpn@vpn339013576.opengw.net:1397:JP:r
-vpn:vpn@vpn664384203.opengw.net:1831:TH:r
 vpn:vpn@vpn270623250.opengw.net:1400:KR:r
 vpn:vpn@vpn638506000.opengw.net:1640:RU:r
 vpn:vpn@vpn461782020.opengw.net:995:KR:r
@@ -48,3 +44,16 @@ vpn617762926.opengw.net:995:KR:r
 vpn860205220.opengw.net:995:NL:d
 vpn309954632.opengw.net:1851:RU:r
 vpn600439651.opengw.net:1848:JP:r
+vpn390172289.opengw.net:1217:JP:r
+public-vpn-47.opengw.net:443:JP:d
+vpn284945165.opengw.net:1676:JP:r
+vpn771618885.opengw.net:1722:JP:r
+vpn845193678.opengw.net:1626:JP:r
+vpn236138998.opengw.net:1381:KR:r
+vpn375744795.opengw.net:1602:KR:r
+2i6.opengw.net:443:JP:r
+vpn387193944.opengw.net:995:KR:r
+vpn514703500.opengw.net:1754:TH:r
+wams.opengw.net:992:AE:r
+vpn464496826.opengw.net:1671:JP:r
+vpn126377407.opengw.net:1958:JP:r
