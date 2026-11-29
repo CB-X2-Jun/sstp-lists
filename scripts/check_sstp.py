@@ -33,11 +33,15 @@ PUBLIC_FILE   = BASE / "public" / "sstps.json"
 HISTORY_FILE  = BASE / "data" / "history.json"
 
 CONNECT_TIMEOUT = 30
-CURL_TIMEOUT    = 10
-CURL_RETRIES    = 3
+CURL_TIMEOUT    = 14
 PPP_IFACE       = "ppp0"
-TARGET_HOST     = "api64.ipify.org"
 IPINFO_TOKEN    = os.environ.get("IPINFO_TOKEN", "").strip()
+
+EXIT_IP_SOURCES = [
+    {"name": "ipify",       "url": "https://api64.ipify.org", "fmt": "text"},
+    {"name": "ifconfig.me", "url": "https://ifconfig.me/ip",  "fmt": "text"},
+    {"name": "api.i.pn",    "url": "https://api.i.pn/json",   "fmt": "json", "key": "query"},
+]
 
 TYPE_MAP = {"d": "机房", "r": "住宅", "m": "移动"}
 
@@ -100,19 +104,48 @@ def wait_for_ppp(ifname=PPP_IFACE, timeout=CONNECT_TIMEOUT):
     return False
 
 
+def _parse_exit_body(src, body):
+    if src["fmt"] == "text":
+        s = body.strip()
+        if not s or "\n" in s or " " in s:
+            return None
+        return s
+    if src["fmt"] == "json":
+        data = json.loads(body)
+        v = data.get(src["key"])
+        if isinstance(v, str) and v.strip():
+            return v.strip()
+        return None
+    return None
+
+
 def curl_exit_ip(ifname=PPP_IFACE):
-    for _ in range(CURL_RETRIES):
+    for src in EXIT_IP_SOURCES:
         r = run([
-            "curl", "-sS", "--interface", ifname,
+            "curl", "-sS", "-4",
+            "--interface", ifname,
             "--max-time", str(CURL_TIMEOUT),
             "--connect-timeout", str(CURL_TIMEOUT),
-            f"https://{TARGET_HOST}",
+            src["url"],
         ], timeout=CURL_TIMEOUT + 3)
-        if r and r.returncode == 0:
-            ip = r.stdout.strip()
-            if ip and "\n" not in ip and " " not in ip:
-                return ip
-        time.sleep(1)
+
+        if not r or r.returncode != 0:
+            rc  = r.returncode if r else "None"
+            err = (r.stderr or "").strip()[:120] if r else ""
+            print(f"    [exit-ip:{src['name']}] rc={rc} err={err}")
+            continue
+
+        try:
+            ip = _parse_exit_body(src, r.stdout)
+        except Exception as e:
+            print(f"    [exit-ip:{src['name']}] parse error: {e}")
+            continue
+
+        if not ip:
+            print(f"    [exit-ip:{src['name']}] invalid body: {r.stdout[:80]!r}")
+            continue
+
+        return ip
     return None
 
 
