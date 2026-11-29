@@ -10,7 +10,8 @@ SSTP Checker
   4. 通过 ppp0 依次尝试三个出口 IP 源，每源一次、两轮，取第一个成功的
   5. 用 ipinfo.io lite 查询出口 IP 的国家和 ASN
   6. 清理隧道（ppp0 删除会连带清掉 /32 路由）
-记录真延迟（从启动隧道到拿到出口 IP 的总时间）。
+
+记录真延迟（只计成功那次 curl 的耗时；隧道启动、ppp0 就绪、失败重试均不计入）。
 
 结果写入 public/sstps.json 与 data/history.json。
 必须以 root 运行（需要操作 ppp 接口与路由）。
@@ -148,9 +149,11 @@ def _parse_exit_body(src, body):
 
 
 def curl_exit_ip(ifname=PPP_IFACE):
-    # 两轮 × 三源：ppp0 就绪后第一轮通常就通，第二轮兜底短暂抖动。
+    """返回 (exit_ip, curl_duration_ms)。
+    curl_duration_ms 只算成功那一次的耗时，失败重试的时间不计入延迟。"""
     for round_idx in range(2):
         for src in EXIT_IP_SOURCES:
+            curl_start = time.time()
             r = run([
                 "curl", "-sS",
                 "--interface", ifname,
@@ -170,17 +173,17 @@ def curl_exit_ip(ifname=PPP_IFACE):
                 print(f"    [exit-ip:{src['name']}] invalid body: {r.stdout[:80]!r}")
                 continue
 
-            return ip
+            curl_duration_ms = int((time.time() - curl_start) * 1000)
+            return ip, curl_duration_ms
 
         if round_idx == 0:
             time.sleep(1)
 
-    return None
+    return None, None
 
 
 def check_one(rec, target_ips):
     cleanup()
-    start = time.time()
 
     cmd = [
         "sstpc",
@@ -206,7 +209,7 @@ def check_one(rec, target_ips):
 
         setup_routes(target_ips)
 
-        exit_ip = curl_exit_ip(PPP_IFACE)
+        exit_ip, curl_dur = curl_exit_ip(PPP_IFACE)
         if not exit_ip:
             print("    [curl 失败]")
             ppp0 = run(["ip", "-4", "addr", "show", PPP_IFACE])
@@ -215,7 +218,8 @@ def check_one(rec, target_ips):
             print(f"    [routes] {(routes.stdout or '').strip()[:400]}")
             return None
 
-        latency = int((time.time() - start) * 1000)
+        # 延迟 = 成功那次 curl 的耗时；等待启动、ppp0 就绪、失败重试都不计入
+        latency = curl_dur
         return exit_ip, latency
     finally:
         try:
