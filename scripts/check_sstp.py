@@ -4,15 +4,16 @@ SSTP Checker
 
 读取 list.txt（[user:password@]host:port:CC:type）。
 对每条记录：
-  1. 启动 sstp-client 建立隧道
-  2. 等待 ppp0 接口就绪
-  3. 通过 ppp0 访问 https://api64.ipify.org 拿出口 IP（最多 3 次，单次超时 10s）
-  4. 用 ipinfo.io lite 查询出口 IP 的国家和 ASN
-  5. 清理隧道
-记录真延迟（从启动隧道到拿到 IP 的总时间）。
+  1. 启动 sstpc 建立 SSTP 隧道（pppd 协商出 ppp0）
+  2. 等待 ppp0 拿到 IPv4 地址（不只看 link 存在）
+  3. 给三个出口 IP 源加 /32 路由，避免 nodefaultroute 导致 ENETUNREACH
+  4. 通过 ppp0 依次尝试三个出口 IP 源，每源一次、两轮，取第一个成功的
+  5. 用 ipinfo.io lite 查询出口 IP 的国家和 ASN
+  6. 清理隧道（ppp0 删除会连带清掉 /32 路由）
+记录真延迟（从启动隧道到拿到出口 IP 的总时间）。
 
 结果写入 public/sstps.json 与 data/history.json。
-必须以 root 运行（需要操作 ppp 接口）。
+必须以 root 运行（需要操作 ppp 接口与路由）。
 """
 import json
 import os
@@ -86,6 +87,29 @@ def resolve(host):
         return None
 
 
+def resolve_targets():
+    ips = []
+    for src in EXIT_IP_SOURCES:
+        host = urllib.parse.urlparse(src["url"]).hostname
+        if not host:
+            continue
+        try:
+            ip = socket.gethostbyname(host)
+            ips.append(ip)
+            print(f"[target] {host} → {ip}")
+        except Exception as e:
+            print(f"[target] {host} 解析失败: {e}")
+    return ips
+
+
+def setup_routes(target_ips):
+    for ip in target_ips:
+        r = run(["ip", "route", "replace", f"{ip}/32", "dev", PPP_IFACE])
+        if not r or r.returncode != 0:
+            err = (r.stderr or "").strip()[:120] if r else "timeout"
+            print(f"    [route] 加路由 {ip}/32 失败: {err}")
+
+
 def cleanup():
     run(["pkill", "-9", "-f", "sstpc"])
     run(["pkill", "-9", "-f", "pppd"])
@@ -95,10 +119,11 @@ def cleanup():
 
 
 def wait_for_ppp(ifname=PPP_IFACE, timeout=CONNECT_TIMEOUT):
+    """等 ppp0 拿到 IPv4 地址；只等 link 存在不够，IPCP 还没完成时 curl 会 EADDRNOTAVAIL。"""
     deadline = time.time() + timeout
     while time.time() < deadline:
-        r = run(["ip", "link", "show", ifname])
-        if r and r.returncode == 0:
+        r = run(["ip", "-4", "addr", "show", ifname])
+        if r and r.returncode == 0 and "inet " in r.stdout:
             return True
         time.sleep(0.5)
     return False
@@ -111,7 +136,10 @@ def _parse_exit_body(src, body):
             return None
         return s
     if src["fmt"] == "json":
-        data = json.loads(body)
+        try:
+            data = json.loads(body)
+        except Exception:
+            return None
         v = data.get(src["key"])
         if isinstance(v, str) and v.strip():
             return v.strip()
@@ -120,36 +148,37 @@ def _parse_exit_body(src, body):
 
 
 def curl_exit_ip(ifname=PPP_IFACE):
-    for src in EXIT_IP_SOURCES:
-        r = run([
-            "curl", "-sS", "-4",
-            "--interface", ifname,
-            "--max-time", str(CURL_TIMEOUT),
-            "--connect-timeout", str(CURL_TIMEOUT),
-            src["url"],
-        ], timeout=CURL_TIMEOUT + 3)
+    # 两轮 × 三源：ppp0 就绪后第一轮通常就通，第二轮兜底短暂抖动。
+    for round_idx in range(2):
+        for src in EXIT_IP_SOURCES:
+            r = run([
+                "curl", "-sS",
+                "--interface", ifname,
+                "--max-time", str(CURL_TIMEOUT),
+                "--connect-timeout", str(CURL_TIMEOUT),
+                src["url"],
+            ], timeout=CURL_TIMEOUT + 3)
 
-        if not r or r.returncode != 0:
-            rc  = r.returncode if r else "None"
-            err = (r.stderr or "").strip()[:120] if r else ""
-            print(f"    [exit-ip:{src['name']}] rc={rc} err={err}")
-            continue
+            if not r or r.returncode != 0:
+                rc  = r.returncode if r else "None"
+                err = (r.stderr or "").strip()[:120] if r else "timeout"
+                print(f"    [exit-ip:{src['name']}] round {round_idx + 1} rc={rc} err={err}")
+                continue
 
-        try:
             ip = _parse_exit_body(src, r.stdout)
-        except Exception as e:
-            print(f"    [exit-ip:{src['name']}] parse error: {e}")
-            continue
+            if not ip:
+                print(f"    [exit-ip:{src['name']}] invalid body: {r.stdout[:80]!r}")
+                continue
 
-        if not ip:
-            print(f"    [exit-ip:{src['name']}] invalid body: {r.stdout[:80]!r}")
-            continue
+            return ip
 
-        return ip
+        if round_idx == 0:
+            time.sleep(1)
+
     return None
 
 
-def check_one(rec):
+def check_one(rec, target_ips):
     cleanup()
     start = time.time()
 
@@ -170,12 +199,20 @@ def check_one(rec):
 
     try:
         if not wait_for_ppp(PPP_IFACE, CONNECT_TIMEOUT):
-            print("    [等待 ppp0 超时]")
+            print("    [等待 ppp0 inet 超时]")
+            ppp0 = run(["ip", "-4", "addr", "show", PPP_IFACE])
+            print(f"    [ppp0] {(ppp0.stdout or '').strip()[:200]}")
             return None
+
+        setup_routes(target_ips)
 
         exit_ip = curl_exit_ip(PPP_IFACE)
         if not exit_ip:
             print("    [curl 失败]")
+            ppp0 = run(["ip", "-4", "addr", "show", PPP_IFACE])
+            routes = run(["ip", "route"])
+            print(f"    [ppp0] {(ppp0.stdout or '').strip()[:200]}")
+            print(f"    [routes] {(routes.stdout or '').strip()[:400]}")
             return None
 
         latency = int((time.time() - start) * 1000)
@@ -202,7 +239,7 @@ def ipinfo_lookup(ip):
     if clean in _ipinfo_cache:
         return _ipinfo_cache[clean]
 
-    url = f"https://api.ipinfo.io/lite/{urllib.parse.quote(clean)}?token={IPINFO_TOKEN}"
+    url = f"https://api.ipinfo.io/lite/{urllib.parse.quote(clean, safe='')}?token={IPINFO_TOKEN}"
     info = None
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "sstp-check/1.0"})
@@ -226,6 +263,11 @@ def ipinfo_lookup(ip):
 
 
 def main():
+    target_ips = resolve_targets()
+    if not target_ips:
+        print("无法解析任何目标 IP，退出")
+        return
+
     history = {}
     if HISTORY_FILE.exists():
         try:
@@ -247,7 +289,6 @@ def main():
         pid = f"{parsed['host']}_{parsed['port']}"
         rec = history.get(pid) or {"id": pid, "success": 0, "total": 0}
 
-        # 每次从 list.txt 同步静态字段
         rec.update({
             "host": parsed["host"],
             "port": parsed["port"],
@@ -264,7 +305,7 @@ def main():
             rec["host_ip"] = host_ip
 
         print(f"[*] {parsed['host']}:{parsed['port']} ({parsed['country']}/{parsed['type']}) → {host_ip} ...")
-        res = check_one(parsed)
+        res = check_one(parsed, target_ips)
         if not res:
             print("    ✗ 失败")
             history[pid] = rec
@@ -286,11 +327,9 @@ def main():
             rec["as_name"] = info.get("as_name")
             rec["country_source"] = "ipinfo"
         else:
-            # API 失败：回退到文件里的国家
             rec["country"] = parsed["country"]
             rec["country_cn"] = COUNTRY_MAP.get(parsed["country"], parsed["country"])
             rec["country_source"] = "fallback"
-            # 出口 IP 变化时清掉过期 ASN
             if old_exit_ip != exit_ip:
                 rec.pop("asn", None)
                 rec.pop("as_name", None)
