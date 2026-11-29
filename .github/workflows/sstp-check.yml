@@ -37,7 +37,9 @@ jobs:
       - name: Run checker
         env:
           IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
-        run: sudo -E python -u scripts/check_sstp.py
+        run: |
+          sudo env "IPINFO_TOKEN=$IPINFO_TOKEN" \
+            python -u scripts/check_sstp.py
 
       - name: Commit & push
         run: |
